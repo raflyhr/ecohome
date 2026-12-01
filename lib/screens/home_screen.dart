@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ecohome/screens/ai_screen.dart';
 import 'package:ecohome/screens/devices_screen.dart';
 import 'package:ecohome/screens/profile_screen.dart';
+import 'package:ecohome/services/sensor_service.dart';
 import 'package:ecohome/theme/app_colors.dart';
 import 'package:ecohome/widgets/sparkline_chart.dart';
 
@@ -128,30 +129,37 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeader(),
-          const SizedBox(height: 14),
-          _buildHeroStatusCard(),
-          const SizedBox(height: 12),
-          _buildSensorGrid(),
-          const SizedBox(height: 12),
-          _buildTrendCard(),
-          const SizedBox(height: 12),
-          _buildDevicesCard(),
-          const SizedBox(height: 14),
-          _buildSecuritySectionHeader(),
-          const SizedBox(height: 8),
-          _buildSecurityActivityCard(),
-        ],
-      ),
+    return StreamBuilder<SensorData>(
+      stream: SensorService.watchSensors(),
+      initialData: SensorData.fallback,
+      builder: (context, snapshot) {
+        final sensor = snapshot.data ?? SensorData.fallback;
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildHeader(sensor),
+              const SizedBox(height: 14),
+              _buildHeroStatusCard(sensor),
+              const SizedBox(height: 12),
+              _buildSensorGrid(sensor),
+              const SizedBox(height: 12),
+              _buildTrendCard(),
+              const SizedBox(height: 12),
+              _buildDevicesCard(),
+              const SizedBox(height: 14),
+              _buildSecuritySectionHeader(),
+              const SizedBox(height: 8),
+              _buildSecurityActivityCard(),
+            ],
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(SensorData sensor) {
     return Row(
       children: [
         Container(
@@ -174,7 +182,7 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Selamat pagi, Nadia',
+                'Selamat pagi, apip',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -274,12 +282,12 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
     );
   }
 
-  Widget _buildHeroStatusCard() {
+  Widget _buildHeroStatusCard(SensorData sensor) {
     return Container(
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColors.darkGreen,
+        color: sensor.isGasDanger ? AppColors.failSafeTitle : AppColors.darkGreen,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Stack(
@@ -337,9 +345,9 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
                   ],
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'Normal',
-                  style: TextStyle(
+                Text(
+                  sensor.overallTitle,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 28,
                     fontWeight: FontWeight.w500,
@@ -348,7 +356,7 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Semua sensor dalam batas aman',
+                  sensor.overallSubtitle,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.75),
                     fontSize: 11,
@@ -374,7 +382,9 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      'Diperbarui 1 menit lalu',
+                      sensor.isLive && sensor.updatedAt.isNotEmpty
+                          ? 'Live · ${sensor.updatedAt}'
+                          : 'Menunggu data sensor…',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.65),
                         fontSize: 10,
@@ -390,8 +400,8 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
     );
   }
 
-  Widget _buildSensorGrid() {
-    return const Column(
+  Widget _buildSensorGrid(SensorData sensor) {
+    return Column(
       children: [
         Row(
           children: [
@@ -399,43 +409,43 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
               child: _SensorCard(
                 icon: Icons.air_rounded,
                 label: 'Gas',
-                value: '680',
+                value: '${sensor.gasAdc}',
                 unit: 'ADC',
-                status: 'Aman',
+                status: sensor.gasStatus,
               ),
             ),
-            SizedBox(width: 10),
+            const SizedBox(width: 10),
             Expanded(
               child: _SensorCard(
                 icon: Icons.wb_sunny_outlined,
                 label: 'Cahaya',
-                value: '420',
+                value: '${sensor.lightAdc}',
                 unit: 'ADC',
-                status: 'Terang',
+                status: sensor.lightStatus,
               ),
             ),
           ],
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
               child: _SensorCard(
                 icon: Icons.thermostat_outlined,
                 label: 'Suhu',
-                value: '28.4',
+                value: sensor.temperature.toStringAsFixed(1),
                 unit: '°C',
-                status: 'Stabil',
+                status: sensor.tempStatus,
               ),
             ),
-            SizedBox(width: 10),
+            const SizedBox(width: 10),
             Expanded(
               child: _SensorCard(
                 icon: Icons.water_drop_outlined,
                 label: 'Kelembapan',
-                value: '62',
+                value: '${sensor.humidity}',
                 unit: '%',
-                status: 'Normal',
+                status: sensor.humidityStatus,
               ),
             ),
           ],

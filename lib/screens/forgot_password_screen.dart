@@ -10,7 +10,7 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final TextEditingController _emailController =
-      TextEditingController(text: 'nadia@echohome.id');
+      TextEditingController(text: 'apip@echohome.id');
   bool _sent = false;
 
   @override

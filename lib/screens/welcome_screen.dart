@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ecohome/screens/login_screen.dart';
+import 'package:ecohome/services/sensor_service.dart';
 import 'package:ecohome/theme/app_colors.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -84,34 +85,43 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 26),
-                const Row(
-                  children: [
-                    Expanded(
-                      child: _PreviewMetricCard(
-                        value: '28.4',
-                        unit: '°C',
-                        label: 'Suhu',
-                        valueColor: AppColors.textPrimary,
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: _PreviewMetricCard(
-                        value: '680',
-                        unit: 'ADC',
-                        label: 'Aman',
-                        valueColor: AppColors.accentGreen,
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: _PreviewMetricCard(
-                        value: 'ON',
-                        label: 'Lampu',
-                        valueColor: AppColors.darkGreen,
-                      ),
-                    ),
-                  ],
+                StreamBuilder<SensorData>(
+                  stream: SensorService.watchSensors(),
+                  initialData: SensorData.fallback,
+                  builder: (context, snapshot) {
+                    final sensor = snapshot.data ?? SensorData.fallback;
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: _PreviewMetricCard(
+                            value: sensor.temperature.toStringAsFixed(1),
+                            unit: '°C',
+                            label: 'Suhu',
+                            valueColor: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _PreviewMetricCard(
+                            value: '${sensor.gasAdc}',
+                            unit: 'ADC',
+                            label: sensor.gasStatus,
+                            valueColor: sensor.isGasDanger
+                                ? AppColors.failSafeTitle
+                                : AppColors.accentGreen,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        const Expanded(
+                          child: _PreviewMetricCard(
+                            value: 'ON',
+                            label: 'Lampu',
+                            valueColor: AppColors.darkGreen,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
                 const Spacer(),
                 SizedBox(

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "346719897211",
+    "firebase_url": "https://eco-home-9689d-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "eco-home-9689d",
+    "storage_bucket": "eco-home-9689d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346719897211:android:18300ef7ff1695817584de",
+        "android_client_info": {
+          "package_name": "com.apip.ecohome"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgaythIvF9AFhBPqACpC7mdheZcbIj1TQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

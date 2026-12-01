@@ -11,7 +11,7 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _nameController =
-      TextEditingController(text: 'Nadia Putri');
+      TextEditingController(text: 'apip');
   final TextEditingController _emailController =
       TextEditingController(text: 'nadia@echohome.id');
   final TextEditingController _passwordController =

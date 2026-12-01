@@ -43,14 +43,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0.6, -0.5),
-            radius: 1.0,
-            colors: [
-              AppColors.pillBackground.withValues(alpha: 0.6),
-              AppColors.background,
-            ],
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/baground.png'),
+            fit: BoxFit.fill,
           ),
         ),
         child: SafeArea(

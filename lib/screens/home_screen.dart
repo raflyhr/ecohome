@@ -157,15 +157,15 @@ class _EcoHomeDashboardState extends State<EcoHomeDashboard> {
         Container(
           width: 44,
           height: 36,
+          padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             color: AppColors.pillBackground,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.border),
           ),
-          child: const Icon(
-            Icons.eco_rounded,
-            color: AppColors.darkGreen,
-            size: 20,
+          child: Image.asset(
+            'assets/images/logo.png',
+            fit: BoxFit.contain,
           ),
         ),
         const SizedBox(width: 10),

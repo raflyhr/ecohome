@@ -70,14 +70,10 @@ class _SplashScreenState extends State<SplashScreen>
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.15),
-            radius: 0.9,
-            colors: [
-              AppColors.pillBackground.withValues(alpha: 0.65),
-              AppColors.background,
-            ],
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/baground.png'),
+            fit: BoxFit.fill,
           ),
         ),
         child: SafeArea(
@@ -93,10 +89,10 @@ class _SplashScreenState extends State<SplashScreen>
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Replacement for Figma placeholder logo image
                           Container(
                             width: 110,
                             height: 110,
+                            padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
                               color: AppColors.pillBackground,
                               borderRadius: BorderRadius.circular(32),
@@ -110,10 +106,9 @@ class _SplashScreenState extends State<SplashScreen>
                                 ),
                               ],
                             ),
-                            child: const Icon(
-                              Icons.eco_rounded,
-                              size: 54,
-                              color: AppColors.darkGreen,
+                            child: Image.asset(
+                              'assets/images/logo.png',
+                              fit: BoxFit.contain,
                             ),
                           ),
                           const SizedBox(height: 14),

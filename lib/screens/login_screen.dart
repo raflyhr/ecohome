@@ -47,14 +47,10 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0.6, -0.5),
-            radius: 1.0,
-            colors: [
-              AppColors.pillBackground.withValues(alpha: 0.6),
-              AppColors.background,
-            ],
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/baground.png'),
+            fit: BoxFit.fill,
           ),
         ),
         child: SafeArea(
@@ -68,15 +64,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     Container(
                       width: 52,
                       height: 34,
+                      padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
                         color: AppColors.pillBackground,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.border),
                       ),
-                      child: const Icon(
-                        Icons.eco_rounded,
-                        size: 20,
-                        color: AppColors.darkGreen,
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        fit: BoxFit.contain,
                       ),
                     ),
                     const SizedBox(width: 9),
